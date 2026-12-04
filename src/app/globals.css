@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030306;
+  --foreground: #f2f4f8;
+  --ultron-red: #ff3046;
+  --ultron-cyan: #00f0ff;
+  --ultron-panel: rgba(10, 11, 18, 0.78);
+  --ultron-border: rgba(255, 48, 70, 0.22);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-orbitron);
+}
+
+html,
+body {
+  background-color: #030306;
+  color: var(--foreground);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Futuristic HUD grid backdrop */
+.ultron-grid {
+  background-image:
+    radial-gradient(circle at 50% 34%, rgba(255, 48, 70, 0.14) 0%, rgba(0, 240, 255, 0.05) 36%, transparent 70%),
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 48, 70, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+.ultron-panel {
+  background: linear-gradient(160deg, rgba(14, 15, 24, 0.88), rgba(6, 7, 12, 0.92));
+  border: 1px solid rgba(255, 48, 70, 0.22);
+  box-shadow:
+    0 0 28px rgba(255, 48, 70, 0.08),
+    inset 0 1px 0 rgba(0, 240, 255, 0.1);
+  backdrop-filter: blur(16px);
+}
+
+.ultron-panel-cyan {
+  background: linear-gradient(160deg, rgba(10, 16, 26, 0.88), rgba(5, 8, 14, 0.92));
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  box-shadow:
+    0 0 24px rgba(0, 240, 255, 0.08),
+    inset 0 1px 0 rgba(255, 48, 70, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes core-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.86;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes core-listen {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 36px rgba(255, 48, 70, 0.75), 0 0 80px rgba(0, 240, 255, 0.35);
+  }
+  50% {
+    transform: scale(1.11);
+    box-shadow: 0 0 58px rgba(255, 48, 70, 0.95), 0 0 110px rgba(0, 240, 255, 0.55);
+  }
+}
+
+@keyframes ripple-ring {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+.animate-spin-fast {
+  animation: spin-slow 3.5s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 14s linear infinite;
+}
+
+.animate-core-breathe {
+  animation: core-breathe 3.4s ease-in-out infinite;
+}
+
+.animate-core-listen {
+  animation: core-listen 1.2s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: ripple-ring 1.8s cubic-bezier(0.2, 0.8, 0.3, 1) infinite;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #05050a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 48, 70, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 48, 70, 0.65);
+}
